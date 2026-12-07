@@ -516,9 +516,7 @@ check_pic_stat <- function(stats) {
   if (is.null(stats))
     stats <- default_pic_stat()
   else if (!is.list(stats) || is.null(names(stats)) ||
-           any(names(stats) == "" || length(stats) == 0))
-    ## (note that the second check does not always enforce
-    ## length(stats) > 0)
+           length(stats) == 0 || any(names(stats) == ""))
     stop("'stats' must be a named list with at least one element")
   else if (!all(sapply(stats, is.function)))
     stop("All elements of stats must be functions")
